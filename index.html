@@ -213,6 +213,9 @@ nav.logjump a:focus-visible,nav.logjump a:hover{outline:2px solid var(--teal)}
 .bkimg img{display:block;width:100%;height:auto;max-height:260px;object-fit:cover}
 .bkimg figcaption{font-size:12px;color:var(--mute);padding:4px 2px}
 .tix{font-size:13.5px;line-height:1.55;margin-top:6px;padding:5px 10px;border-radius:8px;background:var(--tint);color:var(--ink);overflow-wrap:anywhere}
+.wx{margin:0 0 10px;padding:9px 12px;border-radius:10px;background:#eef4f7;color:#24313a;font-size:13px;line-height:1.55}
+.wx b{font-weight:700}.wx .wxsrc{display:block;margin-top:3px;font-size:11.5px;color:#6a7780}
+.wx.fc{border-left:3px solid #2f7fa8}.wx.ol{border-left:3px solid #b9a77a;background:#f6f2e8}
 </style>
 
 <div class="wrap">
@@ -467,11 +470,19 @@ const mapChips=(title,no)=>{const h=PL.find(r=>title.includes(r[0]));return h?h[
 const EXTRA={'Song Wat／嵩越路':[['% Arabica adidas Originals Store Song Wat',"images/arabica-songwat.jpg"]]};
 const extraPics=t=>{const k=Object.keys(EXTRA).find(n=>t.includes(n));return k?EXTRA[k].map(([c,u])=>`<figure class="xpic"><img class="pic" loading="lazy" referrerpolicy="no-referrer" alt="${c}" src="${u}"><figcaption>${c}</figcaption></figure>`).join(''):''};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const WXSRC1='泰國氣象局（TMD）7 天預報，2026-11-30 發布';
+const WXSRC2='泰國氣象局 2026-11-25 發布的 12 月月預報（只有整月趨勢，不是逐日；TMD 逐日預報目前只到 12/06，之後會更新）';
+const WXR='整月降雨 5–15 mm、約 1–2 個雨天，與常年相近';
+const WXB={k:'ol',p:'曼谷',t:'12 月平均最高 33–35°C／最低 24–26°C',r:WXR,s:WXSRC2+'；曼谷及周邊（常年最高 32.3／最低 23.2）'};
+const WX={1:{k:'fc',p:'曼谷',t:'最高 32–35°C／最低 25–27°C',r:'早晨薄霧、零星降雨，東南風 10–20 km/h',s:WXSRC1+'（12/06 這天；你們 01:35 才落地）'},
+2:{k:'ol',p:'芭達雅',t:'12 月平均最高 33–35°C／最低 23–25°C',r:WXR,s:WXSRC2+'；東部地區（常年最高 31.9／最低 22.0）'},
+3:WXB,4:WXB,5:WXB,6:WXB};
+const wxOf=n=>{const w=WX[n];return w?`<div class="wx ${w.k}">🌤 <b>預估天氣・${w.p}</b>　${esc(w.t)}　${esc(w.r)}<span class="wxsrc">${w.k==='fc'?'官方逐日預報':'官方月預報（非逐日）'}｜來源：${esc(w.s)}</span></div>`:''};
 const nav=document.getElementById('nav'),host=document.getElementById('days');
 D.forEach(d=>{const city=cityOf(d.no);
  nav.insertAdjacentHTML('beforeend',`<a href="#day${d.no}"><b>${d.date}</b>Day ${d.no}</a>`);
  const li=d.items.map(([t,title,k,n,link,w],ix)=>`<li id="it-${d.no}-${ix}"${k==='move'?' class="mv"':''}><div class="t">${esc(t)}</div><div class="dot ${k||''}"></div><div class="what${k!=='move'&&picOf(title)?' hasp':''}"><div class="txt"><strong>${esc(title)}${norOf(title)}${w?` <span class="tag warn">待確認</span>`:''}</strong>${n?`<div class="n">${esc(n)}</div>`:''}${k==='move'?'':priceOf(title)}${w?`<div class="n" style="color:var(--warn)">${esc(w)}</div>`:''}${hrsOf(title)}${tixOf(title)}${bkOf(title)}<div class="maps">${mapChips(title,d.no)}${(k==='eat'||k==='go')&&!NOPIC.test(title)?`<a class="mapchip photo" href="${esc(img(clean(title)+' '+city))}" target="_blank" rel="noopener">看照片</a>`:''}</div></div><div class="picbox">${k==='move'?'':picOf(title)+extraPics(title)}</div></div></li>`).join('');
- host.insertAdjacentHTML('beforeend',`<section class="day" id="day${d.no}"><div class="dayhead${DAYPIC[d.no]?' cover':''}"${DAYPIC[d.no]?` style="background-image:linear-gradient(90deg,rgba(8,16,28,.82),rgba(8,16,28,.25)),url('${DAYPIC[d.no]}')"`:''}><div class="no">${d.no}</div><div><div class="meta">${d.date}（${d.wd}）</div><h2>${esc(d.title)}</h2></div>${ICON[d.svg]}</div><div class="card"><div class="stay">${d.stay.map(s=>`<span>${esc(s)}</span>`).join('')}</div>${d.note?`<div class="note">${esc(d.note)}</div>`:''}${HNOTE[d.no]?`<div class="hrsnote">📅 ${esc(HNOTE[d.no])}</div>`:''}<ol class="tl">${li}</ol></div></section>`);
+ host.insertAdjacentHTML('beforeend',`<section class="day" id="day${d.no}"><div class="dayhead${DAYPIC[d.no]?' cover':''}"${DAYPIC[d.no]?` style="background-image:linear-gradient(90deg,rgba(8,16,28,.82),rgba(8,16,28,.25)),url('${DAYPIC[d.no]}')"`:''}><div class="no">${d.no}</div><div><div class="meta">${d.date}（${d.wd}）</div><h2>${esc(d.title)}</h2></div>${ICON[d.svg]}</div><div class="card"><div class="stay">${d.stay.map(s=>`<span>${esc(s)}</span>`).join('')}</div>${wxOf(d.no)}${d.note?`<div class="note">${esc(d.note)}</div>`:''}${HNOTE[d.no]?`<div class="hrsnote">📅 ${esc(HNOTE[d.no])}</div>`:''}<ol class="tl">${li}</ol></div></section>`);
 });
 document.getElementById('rows').closest('table').classList.add('res');
 document.getElementById('rows').innerHTML=RES.map(r=>`<tr><td><span class="tag ${r[0]==='極高'?'must':r[0]==='高'?'warn':''}">${r[0]}</span></td><td data-l="項目"><strong>${esc(r[1])}</strong></td><td data-l="日期／時段">${esc(r[2])}</td><td data-l="預約建議">${esc(r[3])}</td><td data-l="備註">${esc(r[4])}</td></tr>`).join('');
