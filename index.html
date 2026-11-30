@@ -215,7 +215,7 @@ nav.logjump a:focus-visible,nav.logjump a:hover{outline:2px solid var(--teal)}
 .tix{font-size:13.5px;line-height:1.55;margin-top:6px;padding:5px 10px;border-radius:8px;background:var(--tint);color:var(--ink);overflow-wrap:anywhere}
 .wx{margin:0 0 10px;padding:9px 12px;border-radius:10px;background:#eef4f7;color:#24313a;font-size:13px;line-height:1.55}
 .wx b{font-weight:700}.wx .wxsrc{display:block;margin-top:3px;font-size:11.5px;color:#6a7780}
-.wx.fc{border-left:3px solid #2f7fa8}.wx.ol{border-left:3px solid #b9a77a;background:#f6f2e8}
+.wx.fc{border-left:3px solid #2f7fa8}.wx.wk{border-left:3px solid #b9a77a;background:#f6f2e8}
 </style>
 
 <div class="wrap">
@@ -470,14 +470,14 @@ const mapChips=(title,no)=>{const h=PL.find(r=>title.includes(r[0]));return h?h[
 const EXTRA={'Song Wat／嵩越路':[['% Arabica adidas Originals Store Song Wat',"images/arabica-songwat.jpg"]]};
 const extraPics=t=>{const k=Object.keys(EXTRA).find(n=>t.includes(n));return k?EXTRA[k].map(([c,u])=>`<figure class="xpic"><img class="pic" loading="lazy" referrerpolicy="no-referrer" alt="${c}" src="${u}"><figcaption>${c}</figcaption></figure>`).join(''):''};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const WXSRC1='泰國氣象局（TMD）7 天預報，2026-11-30 發布';
-const WXSRC2='泰國氣象局 2026-11-25 發布的 12 月月預報（只有整月趨勢，不是逐日；TMD 逐日預報目前只到 12/06，之後會更新）';
-const WXR='整月降雨 5–15 mm、約 1–2 個雨天，與常年相近';
-const WXB={k:'ol',p:'曼谷',t:'12 月平均最高 33–35°C／最低 24–26°C',r:WXR,s:WXSRC2+'；曼谷及周邊（常年最高 32.3／最低 23.2）'};
-const WX={1:{k:'fc',p:'曼谷',t:'最高 32–35°C／最低 25–27°C',r:'早晨薄霧、零星降雨，東南風 10–20 km/h',s:WXSRC1+'（12/06 這天；你們 01:35 才落地）'},
-2:{k:'ol',p:'芭達雅',t:'12 月平均最高 33–35°C／最低 23–25°C',r:WXR,s:WXSRC2+'；東部地區（常年最高 31.9／最低 22.0）'},
-3:WXB,4:WXB,5:WXB,6:WXB};
-const wxOf=n=>{const w=WX[n];return w?`<div class="wx ${w.k}">🌤 <b>預估天氣・${w.p}</b>　${esc(w.t)}　${esc(w.r)}<span class="wxsrc">${w.k==='fc'?'官方逐日預報':'官方月預報（非逐日）'}｜來源：${esc(w.s)}</span></div>`:''};
+const WXD='泰國氣象局（TMD）各府 7 天預報，2026-11-30 發布';
+const WXW='泰國氣象局（TMD）曼谷週預報 12/07–12/13，2026-11-30 發布，每週一更新';
+const WXRN='「降雨面積 10%」是氣象局的指標（預期下雨的區域占比），不是降雨機率';
+const WXWK={k:'wk',p:'曼谷',t:'本週最高 33–35°C／最低 25–27°C',q:'本週預期 0–1 個雨天（逐日降雨尚未發布；常年 12 月平均 1.5 個雨天）',s:WXW};
+const WX={1:{k:'fc',p:'曼谷',t:'最高 35°C／最低 25°C',q:'降雨面積 10%（早晨薄霧、零星降雨）',s:WXD+'，12/06 這天；你們 01:35 才落地。'+WXRN},
+2:{k:'fc',p:'芭達雅（春武里府）',t:'最高 33°C／最低 26°C',q:'降雨面積 10%',s:WXD+'，12/07 這天。'+WXRN},
+3:WXWK,4:WXWK,5:WXWK,6:WXWK};
+const wxOf=n=>{const w=WX[n];return w?`<div class="wx ${w.k}">🌤 <b>預估天氣・${w.p}</b>　${esc(w.t)}　☔ ${esc(w.q)}<span class="wxsrc">${w.k==='fc'?'官方逐日預報':'官方週預報（非逐日）'}｜來源：${esc(w.s)}</span></div>`:''};
 const nav=document.getElementById('nav'),host=document.getElementById('days');
 D.forEach(d=>{const city=cityOf(d.no);
  nav.insertAdjacentHTML('beforeend',`<a href="#day${d.no}"><b>${d.date}</b>Day ${d.no}</a>`);
