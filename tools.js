@@ -23,7 +23,7 @@
     var TODO = [
       { g: '要訂位／購票', items: [
         ['dib', '✅ 已訂位｜Dib Bangkok｜12/08 17:00', '官網預約 17:00 時段（沒有就 17:30），只收信用卡或轉帳，不可退款；預約頁 12/08 有開放時段'],
-        ['su', 'Straight Up 日落節目｜12/08', '12 月場次尚未開放，開放後再訂；場次 18:00／18:20／18:35，每場限 10 人，250 THB'],
+        ['su', '✅ 已訂位｜Straight Up 日落節目｜12/08 18:20', '250 THB／人，每場限 10 人；日落約 17:50，民用暮光約 18:13 結束；18:10 前到入口（提前多久入場未查到，看預約確認信）'],
         ['rongros', '✅ 已訂位｜RONGROS｜12/09 17:30（河景位）', '電話 +66 96 946 1785，官網不能訂位；訂不到改訂備案 Chom Arun +66 95 446 4199'],
         ['lonlon', '✅ 已訂位｜Lon Lon Local Diner｜12/10 18:00', '備案 Rongsi Pochana Langsuan 02 121 4287；已訂位就不用打'],
         ['aether', 'AETHER｜12/08 20:00 夜間', '線上或電話，訂位規則未證實；入場費說法不一（600 THB 或免費）'],
@@ -37,8 +37,7 @@
         ['ferry', '過河渡船末班（現場問）', '約 05:00–19:00，末班出發時間未證實'],
         ['pokemon', 'Pokémon Center 開幕日', '官方只說 12 月開幕；12/08 前沒開就用備案'],
         ['nitan', 'Nitan 要去哪間分店', 'Pratumnak 或 Na Jomtien，營業時間不同'],
-        ['khunya', '老奶奶餐廳正確店名與區域', '搜尋查不到營業資訊'],
-        ['sustart', 'Straight Up 12 月何時開放預訂', '已確認週二可以，12/08 場次待開放']
+        ['khunya', '老奶奶餐廳正確店名與區域', '搜尋查不到營業資訊']
       ] }
     ];
     /* 規劃預算預設：只放「有來源的票價」，其餘請自己輸入。pp＝每人 THB，cnt＝人數，on＝是否計入 */
@@ -46,7 +45,7 @@
       { id: 'p1', name: 'Dib Bangkok 門票（官網）', cat: '景點/門票', pp: 700, cnt: 4, on: true },
       { id: 'p2', name: '鄭王廟門票（多數來源 200，BMA 寫 100）', cat: '景點/門票', pp: 200, cnt: 4, on: true },
       { id: 'p3', name: '過河渡船往返（約 5.5 × 2）', cat: '交通', pp: 11, cnt: 4, on: true },
-      { id: 'p4', name: 'Straight Up 日落節目（備選，官網 250）', cat: '景點/門票', pp: 250, cnt: 4, on: false },
+      { id: 'p4', name: 'Straight Up 日落節目（已訂 18:20，官網 250）', cat: '景點/門票', pp: 250, cnt: 4, on: true },
       { id: 'p5', name: 'AETHER 入場費（方案 A，來源不一，含 450 飲料抵用）', cat: '景點/門票', pp: 600, cnt: 4, on: false },
           ];
     if (!st.plan) { st.plan = JSON.parse(JSON.stringify(PLAN0)); save(); }
