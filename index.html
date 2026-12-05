@@ -218,6 +218,9 @@ nav.logjump a:focus-visible,nav.logjump a:hover{outline:2px solid var(--teal)}
 .wx.fc{border-left:3px solid #2f7fa8}.wx.wk{border-left:3px solid #b9a77a;background:#f6f2e8}
 .wx .wxm{display:block;margin-top:5px;padding-top:5px;border-top:1px dashed rgba(0,0,0,.18)}
 .wx .wxm i{display:block;font-style:normal;font-size:11.5px;opacity:.7;margin-top:2px}
+.wx .wxhrs{display:flex;flex-wrap:wrap;gap:3px;margin:4px 0}
+.wx .wxhc{display:inline-block;min-width:40px;text-align:center;padding:2px 3px;border-radius:5px;font-size:11.5px;line-height:1.3;color:#10303f}
+.wx .wxhc b{display:block;font-size:10px;opacity:.7;font-weight:600}
 </style>
 
 <div class="wrap">
@@ -476,21 +479,16 @@ const WXD='泰國氣象局（TMD）各府 7 天預報，2026-12-05 發布';
 const WXW='泰國氣象局（TMD）曼谷週預報 12/07–12/13，2026-11-30 發布，每週一更新';
 const WXRN='溫度與天氣類型是氣象局預報；降雨機率與時段是下方的非官方模式估計';
 const WXWK={k:'wk',p:'曼谷',t:'本週最高 33–35°C／最低 25–27°C',q:'本週預期 0–1 個雨天（逐日降雨尚未發布；常年 12 月平均 1.5 個雨天）',s:WXW};
-const WX={1:{k:'fc',p:'曼谷',t:'最高 34°C／最低 27°C',q:'降雨機率最高 73%',s:WXD+'，12/06 這天；你們 01:35 才落地。'+WXRN},
-2:{k:'fc',p:'芭達雅（春武里府）',t:'最高 33°C／最低 28°C',q:'降雨機率最高 80%',s:WXD+'，12/07 這天。'+WXRN},
-3:{k:'fc',p:'曼谷',t:'最高 34°C／最低 25°C',q:'降雨機率最高 51%',s:WXD+'，12/08 這天。'+WXRN},
-4:{k:'fc',p:'曼谷',t:'最高 35°C／最低 25°C',q:'降雨機率最高 67%',s:WXD+'，12/09 這天。'+WXRN},
-5:{k:'fc',p:'曼谷',t:'最高 33°C／最低 24°C',q:'降雨機率最高 84%，氣象局天氣類型標「大雨」（逛老街帶傘）',s:WXD+'，12/10 這天。'+WXRN},
-6:{k:'fc',p:'曼谷',t:'最高 34°C／最低 24°C',q:'降雨機率最高 63%，氣象局天氣類型標「大雨」',s:WXD+'，12/11 這天。'+WXRN}};
-const WXM={
-1:'午後 13–18 時較高（約 16 時最高）；你們夜班機，不影響白天。全日雨量約 2 mm。',
-2:'集中在 12–17 時（約 14 時最高）；上午大多乾。全日雨量不到 1 mm。',
-3:'14–17 時（約 16 時最高）；全日雨量約 0.3 mm，幾乎不成雨。',
-4:'14–17 時（約 16 時最高）；全日雨量約 1.5 mm。',
-5:'14–18 時（約 16 時最高），上午也有 30–40% 的零星小雨；全日雨量約 6 mm，是這六天最多。',
-6:'傍晚 17–20 時最高（約 19 時）；你們 14:05 就起飛，白天 20–40%。全日雨量約 2 mm。'};
+const WX={1:{k:'fc',p:'曼谷',t:'最高 34°C／最低 27°C',q:'全日雨量約 1.9 mm、白天（08–21 時）平均降雨機率 29%',s:WXD+'，12/06 這天；你們 01:35 才落地。'+WXRN},
+2:{k:'fc',p:'芭達雅（春武里府）',t:'最高 33°C／最低 28°C',q:'全日雨量約 0.6 mm、白天（08–21 時）平均降雨機率 32%',s:WXD+'，12/07 這天。'+WXRN},
+3:{k:'fc',p:'曼谷',t:'最高 34°C／最低 25°C',q:'全日雨量約 0.3 mm、白天（08–21 時）平均降雨機率 23%',s:WXD+'，12/08 這天。'+WXRN},
+4:{k:'fc',p:'曼谷',t:'最高 35°C／最低 25°C',q:'全日雨量約 1.5 mm、白天（08–21 時）平均降雨機率 30%',s:WXD+'，12/09 這天。'+WXRN},
+5:{k:'fc',p:'曼谷',t:'最高 33°C／最低 24°C',q:'全日雨量約 6.0 mm、白天（08–21 時）平均降雨機率 49%，氣象局天氣類型標「大雨」（逛老街帶傘）',s:WXD+'，12/10 這天。'+WXRN},
+6:{k:'fc',p:'曼谷',t:'最高 34°C／最低 24°C',q:'全日雨量約 2.4 mm、白天（08–21 時）平均降雨機率 45%，氣象局天氣類型標「大雨」',s:WXD+'，12/11 這天。'+WXRN}};
 const WXMS='降雨機率（該小時降水 ≥0.1 mm 的機率）與時段：非官方 Open-Meteo 氣象模式，2026-12-05 查詢，僅供參考，數字和氣象局不同，以氣象局為準';
-const wxOf=n=>{const w=WX[n];return w?`<div class="wx ${w.k}">🌤 <b>預估天氣・${w.p}</b>　${esc(w.t)}　☔ ${esc(w.q)}${WXM[n]?`<span class="wxm">🕒 <b>機率與時段</b>　${esc(WXM[n])}<i>${esc(WXMS)}</i></span>`:''}<span class="wxsrc">${w.k==='fc'?'氣象局逐日預報（溫度、天氣類型）':'官方週預報（非逐日）'}｜來源：${esc(w.s)}</span></div>`:''};
+const WXH={"1": {"pl": "曼谷", "h": [[8, 0], [9, 0], [10, 0], [11, 12], [12, 28], [13, 43], [14, 57], [15, 70], [16, 73], [17, 59], [18, 35], [19, 16], [20, 7], [21, 3]]}, "2": {"pl": "芭達雅（春武里府）", "h": [[8, 0], [9, 0], [10, 0], [11, 22], [12, 52], [13, 73], [14, 80], [15, 78], [16, 69], [17, 48], [18, 20], [19, 0], [20, 0], [21, 0]]}, "3": {"pl": "曼谷", "h": [[8, 2], [9, 5], [10, 10], [11, 16], [12, 24], [13, 31], [14, 40], [15, 49], [16, 51], [17, 42], [18, 26], [19, 14], [20, 8], [21, 6]]}, "4": {"pl": "曼谷", "h": [[8, 1], [9, 3], [10, 8], [11, 16], [12, 26], [13, 37], [14, 50], [15, 62], [16, 67], [17, 57], [18, 39], [19, 24], [20, 15], [21, 10]]}, "5": {"pl": "曼谷", "h": [[8, 42], [9, 42], [10, 43], [11, 46], [12, 49], [13, 55], [14, 66], [15, 80], [16, 84], [17, 71], [18, 49], [19, 31], [20, 20], [21, 13]]}, "6": {"pl": "曼谷", "h": [[8, 22], [9, 26], [10, 29], [11, 32], [12, 35], [13, 39], [14, 44], [15, 50], [16, 55], [17, 59], [18, 63], [19, 63], [20, 59], [21, 52]]}};
+const wxh=n=>{const h=WXH[n];if(!h)return '';return `<span class="wxm">🕒 <b>各時降雨機率</b>（${h.pl}，08–21 時）<span class="wxhrs">${h.h.map(([t,p])=>`<span class="wxhc" style="background:rgba(47,127,168,${(p/100*0.7+0.06).toFixed(2)})"><b>${String(t).padStart(2,"0")}</b>${p}%</span>`).join("")}</span><i>${esc(WXMS)}</i></span>`};
+const wxOf=n=>{const w=WX[n];return w?`<div class="wx ${w.k}">🌤 <b>預估天氣・${w.p}</b>　${esc(w.t)}　☔ ${esc(w.q)}${wxh(n)}<span class="wxsrc">${w.k==='fc'?'氣象局逐日預報（溫度、天氣類型）':'官方週預報（非逐日）'}｜來源：${esc(w.s)}</span></div>`:''};
 const nav=document.getElementById('nav'),host=document.getElementById('days');
 D.forEach(d=>{const city=cityOf(d.no);
  nav.insertAdjacentHTML('beforeend',`<a href="#day${d.no}"><b>${d.date}</b>Day ${d.no}</a>`);
