@@ -478,8 +478,8 @@ const WX={1:{k:'fc',p:'曼谷',t:'最高 34°C／最低 27°C',q:'降雨面積 1
 2:{k:'fc',p:'芭達雅（春武里府）',t:'最高 33°C／最低 28°C',q:'降雨面積 10%',s:WXD+'，12/07 這天。'+WXRN},
 3:{k:'fc',p:'曼谷',t:'最高 34°C／最低 25°C',q:'降雨面積 10%',s:WXD+'，12/08 這天。'+WXRN},
 4:{k:'fc',p:'曼谷',t:'最高 35°C／最低 25°C',q:'降雨面積 10%',s:WXD+'，12/09 這天。'+WXRN},
-5:{k:'fc',p:'曼谷',t:'最高 33°C／最低 24°C',q:'降雨面積 10%',s:WXD+'，12/10 這天。'+WXRN},
-6:{k:'fc',p:'曼谷',t:'最高 34°C／最低 24°C',q:'降雨面積 20%（比前幾天高）',s:WXD+'，12/11 這天。'+WXRN}};
+5:{k:'fc',p:'曼谷',t:'最高 33°C／最低 24°C',q:'降雨面積 10%，氣象局天氣類型標「大雨」（逛老街帶傘）',s:WXD+'，12/10 這天。'+WXRN},
+6:{k:'fc',p:'曼谷',t:'最高 34°C／最低 24°C',q:'降雨面積 20%（比前幾天高），氣象局天氣類型標「大雨」',s:WXD+'，12/11 這天。'+WXRN}};
 const wxOf=n=>{const w=WX[n];return w?`<div class="wx ${w.k}">🌤 <b>預估天氣・${w.p}</b>　${esc(w.t)}　☔ ${esc(w.q)}<span class="wxsrc">${w.k==='fc'?'官方逐日預報':'官方週預報（非逐日）'}｜來源：${esc(w.s)}</span></div>`:''};
 const nav=document.getElementById('nav'),host=document.getElementById('days');
 D.forEach(d=>{const city=cityOf(d.no);
