@@ -216,6 +216,8 @@ nav.logjump a:focus-visible,nav.logjump a:hover{outline:2px solid var(--teal)}
 .wx{margin:0 0 10px;padding:9px 12px;border-radius:10px;background:#eef4f7;color:#24313a;font-size:13px;line-height:1.55}
 .wx b{font-weight:700}.wx .wxsrc{display:block;margin-top:3px;font-size:11.5px;color:#6a7780}
 .wx.fc{border-left:3px solid #2f7fa8}.wx.wk{border-left:3px solid #b9a77a;background:#f6f2e8}
+.wx .wxm{display:block;margin-top:5px;padding-top:5px;border-top:1px dashed rgba(0,0,0,.18)}
+.wx .wxm i{display:block;font-style:normal;font-size:11.5px;opacity:.7;margin-top:2px}
 </style>
 
 <div class="wrap">
@@ -472,15 +474,23 @@ const extraPics=t=>{const k=Object.keys(EXTRA).find(n=>t.includes(n));return k?E
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const WXD='泰國氣象局（TMD）各府 7 天預報，2026-12-05 發布';
 const WXW='泰國氣象局（TMD）曼谷週預報 12/07–12/13，2026-11-30 發布，每週一更新';
-const WXRN='「降雨面積」是氣象局的指標（預期下雨的區域占比），不是降雨機率';
+const WXRN='溫度與天氣類型是氣象局預報；降雨機率與時段是下方的非官方模式估計';
 const WXWK={k:'wk',p:'曼谷',t:'本週最高 33–35°C／最低 25–27°C',q:'本週預期 0–1 個雨天（逐日降雨尚未發布；常年 12 月平均 1.5 個雨天）',s:WXW};
-const WX={1:{k:'fc',p:'曼谷',t:'最高 34°C／最低 27°C',q:'降雨面積 10%',s:WXD+'，12/06 這天；你們 01:35 才落地。'+WXRN},
-2:{k:'fc',p:'芭達雅（春武里府）',t:'最高 33°C／最低 28°C',q:'降雨面積 10%',s:WXD+'，12/07 這天。'+WXRN},
-3:{k:'fc',p:'曼谷',t:'最高 34°C／最低 25°C',q:'降雨面積 10%',s:WXD+'，12/08 這天。'+WXRN},
-4:{k:'fc',p:'曼谷',t:'最高 35°C／最低 25°C',q:'降雨面積 10%',s:WXD+'，12/09 這天。'+WXRN},
-5:{k:'fc',p:'曼谷',t:'最高 33°C／最低 24°C',q:'降雨面積 10%，氣象局天氣類型標「大雨」（逛老街帶傘）',s:WXD+'，12/10 這天。'+WXRN},
-6:{k:'fc',p:'曼谷',t:'最高 34°C／最低 24°C',q:'降雨面積 20%（比前幾天高），氣象局天氣類型標「大雨」',s:WXD+'，12/11 這天。'+WXRN}};
-const wxOf=n=>{const w=WX[n];return w?`<div class="wx ${w.k}">🌤 <b>預估天氣・${w.p}</b>　${esc(w.t)}　☔ ${esc(w.q)}<span class="wxsrc">${w.k==='fc'?'官方逐日預報':'官方週預報（非逐日）'}｜來源：${esc(w.s)}</span></div>`:''};
+const WX={1:{k:'fc',p:'曼谷',t:'最高 34°C／最低 27°C',q:'降雨機率最高 73%',s:WXD+'，12/06 這天；你們 01:35 才落地。'+WXRN},
+2:{k:'fc',p:'芭達雅（春武里府）',t:'最高 33°C／最低 28°C',q:'降雨機率最高 80%',s:WXD+'，12/07 這天。'+WXRN},
+3:{k:'fc',p:'曼谷',t:'最高 34°C／最低 25°C',q:'降雨機率最高 51%',s:WXD+'，12/08 這天。'+WXRN},
+4:{k:'fc',p:'曼谷',t:'最高 35°C／最低 25°C',q:'降雨機率最高 67%',s:WXD+'，12/09 這天。'+WXRN},
+5:{k:'fc',p:'曼谷',t:'最高 33°C／最低 24°C',q:'降雨機率最高 84%，氣象局天氣類型標「大雨」（逛老街帶傘）',s:WXD+'，12/10 這天。'+WXRN},
+6:{k:'fc',p:'曼谷',t:'最高 34°C／最低 24°C',q:'降雨機率最高 63%，氣象局天氣類型標「大雨」',s:WXD+'，12/11 這天。'+WXRN}};
+const WXM={
+1:'午後 13–18 時較高（約 16 時最高）；你們夜班機，不影響白天。全日雨量約 2 mm。',
+2:'集中在 12–17 時（約 14 時最高）；上午大多乾。全日雨量不到 1 mm。',
+3:'14–17 時（約 16 時最高）；全日雨量約 0.3 mm，幾乎不成雨。',
+4:'14–17 時（約 16 時最高）；全日雨量約 1.5 mm。',
+5:'14–18 時（約 16 時最高），上午也有 30–40% 的零星小雨；全日雨量約 6 mm，是這六天最多。',
+6:'傍晚 17–20 時最高（約 19 時）；你們 14:05 就起飛，白天 20–40%。全日雨量約 2 mm。'};
+const WXMS='降雨機率（該小時降水 ≥0.1 mm 的機率）與時段：非官方 Open-Meteo 氣象模式，2026-12-05 查詢，僅供參考，數字和氣象局不同，以氣象局為準';
+const wxOf=n=>{const w=WX[n];return w?`<div class="wx ${w.k}">🌤 <b>預估天氣・${w.p}</b>　${esc(w.t)}　☔ ${esc(w.q)}${WXM[n]?`<span class="wxm">🕒 <b>機率與時段</b>　${esc(WXM[n])}<i>${esc(WXMS)}</i></span>`:''}<span class="wxsrc">${w.k==='fc'?'氣象局逐日預報（溫度、天氣類型）':'官方週預報（非逐日）'}｜來源：${esc(w.s)}</span></div>`:''};
 const nav=document.getElementById('nav'),host=document.getElementById('days');
 D.forEach(d=>{const city=cityOf(d.no);
  nav.insertAdjacentHTML('beforeend',`<a href="#day${d.no}"><b>${d.date}</b>Day ${d.no}</a>`);
