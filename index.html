@@ -470,13 +470,16 @@ const mapChips=(title,no)=>{const h=PL.find(r=>title.includes(r[0]));return h?h[
 const EXTRA={'Song Wat／嵩越路':[['% Arabica adidas Originals Store Song Wat',"images/arabica-songwat.jpg"]]};
 const extraPics=t=>{const k=Object.keys(EXTRA).find(n=>t.includes(n));return k?EXTRA[k].map(([c,u])=>`<figure class="xpic"><img class="pic" loading="lazy" referrerpolicy="no-referrer" alt="${c}" src="${u}"><figcaption>${c}</figcaption></figure>`).join(''):''};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const WXD='泰國氣象局（TMD）各府 7 天預報，2026-11-30 發布';
+const WXD='泰國氣象局（TMD）各府 7 天預報，2026-12-05 發布';
 const WXW='泰國氣象局（TMD）曼谷週預報 12/07–12/13，2026-11-30 發布，每週一更新';
-const WXRN='「降雨面積 10%」是氣象局的指標（預期下雨的區域占比），不是降雨機率';
+const WXRN='「降雨面積」是氣象局的指標（預期下雨的區域占比），不是降雨機率';
 const WXWK={k:'wk',p:'曼谷',t:'本週最高 33–35°C／最低 25–27°C',q:'本週預期 0–1 個雨天（逐日降雨尚未發布；常年 12 月平均 1.5 個雨天）',s:WXW};
-const WX={1:{k:'fc',p:'曼谷',t:'最高 35°C／最低 25°C',q:'降雨面積 10%（早晨薄霧、零星降雨）',s:WXD+'，12/06 這天；你們 01:35 才落地。'+WXRN},
-2:{k:'fc',p:'芭達雅（春武里府）',t:'最高 33°C／最低 26°C',q:'降雨面積 10%',s:WXD+'，12/07 這天。'+WXRN},
-3:WXWK,4:WXWK,5:WXWK,6:WXWK};
+const WX={1:{k:'fc',p:'曼谷',t:'最高 34°C／最低 27°C',q:'降雨面積 10%',s:WXD+'，12/06 這天；你們 01:35 才落地。'+WXRN},
+2:{k:'fc',p:'芭達雅（春武里府）',t:'最高 33°C／最低 28°C',q:'降雨面積 10%',s:WXD+'，12/07 這天。'+WXRN},
+3:{k:'fc',p:'曼谷',t:'最高 34°C／最低 25°C',q:'降雨面積 10%',s:WXD+'，12/08 這天。'+WXRN},
+4:{k:'fc',p:'曼谷',t:'最高 35°C／最低 25°C',q:'降雨面積 10%',s:WXD+'，12/09 這天。'+WXRN},
+5:{k:'fc',p:'曼谷',t:'最高 33°C／最低 24°C',q:'降雨面積 10%',s:WXD+'，12/10 這天。'+WXRN},
+6:{k:'fc',p:'曼谷',t:'最高 34°C／最低 24°C',q:'降雨面積 20%（比前幾天高）',s:WXD+'，12/11 這天。'+WXRN}};
 const wxOf=n=>{const w=WX[n];return w?`<div class="wx ${w.k}">🌤 <b>預估天氣・${w.p}</b>　${esc(w.t)}　☔ ${esc(w.q)}<span class="wxsrc">${w.k==='fc'?'官方逐日預報':'官方週預報（非逐日）'}｜來源：${esc(w.s)}</span></div>`:''};
 const nav=document.getElementById('nav'),host=document.getElementById('days');
 D.forEach(d=>{const city=cityOf(d.no);
